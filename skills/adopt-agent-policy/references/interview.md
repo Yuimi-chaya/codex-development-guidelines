@@ -14,9 +14,11 @@ The request determines depth. Optional unknown numbers can retain a disclosed co
 
 - Resolve: active shell/version versus terminal host, relevant encoding behavior, available tools/Git, existing preflight/note cadence, checkpoint and rollback restrictions.
 - Recommend: adapt to the retained environment. Explain optional tools with source/version, benefits, scope, risks, recovery, and a keep-current alternative. On Windows, PowerShell 7 may help UTF-8 consistency but cannot fix every external-tool or legacy-file issue. Git helps inspect and recover changes; non-Git work can use verified exact backups.
-- Decision: combine only needed shell/tool, backup-location, or standing-installation choices. Do not require installation, initialize Git, change global identity/network/default-shell settings, or collect private network data. Preserve stricter preflight and rollback boundaries. Basic note behavior does not require another Skill installation; separate note storage/visibility matters only when a note is actually needed.
+- Decision: combine only needed shell/tool, backup-location, or standing-installation choices. Keep installations optional. Apply existing Git preferences. Setup alone grants no authority to initialize Git, change global settings or collect private network data. Preserve stricter preflight and rollback boundaries. Basic note behavior does not require another Skill installation; separate note storage/visibility matters only when a note is actually needed.
 
 ## Models and Delegation
+
+Skip role research if the user already chose to retain working settings or declined delegation and no model decision remains.
 
 - Resolve: exact exposed IDs/providers, supported reasoning and per-agent controls, actual visual/tool/session access, existing role mappings and permission. Use [model-selection.md](model-selection.md) before recommending choices.
 - Recommend: a small role-based bundle with verified evidence, alternatives, and unknowns. Throughput candidates must be adequate before favoring recent, cheap, fast releases. A capable premium interactive executor can remain outside the primary context. One model may cover several roles; retain valid explicit choices.
@@ -26,7 +28,7 @@ The request determines depth. Optional unknown numbers can retain a disclosed co
 ## Resources and Media
 
 - Resolve: existing worker/heavy-task limits, responsiveness preferences, server/watcher authority, and relevant visual workflows or supported retention controls.
-- Recommend: conservative heavy-task concurrency when unset; optional numeric limits can remain conditional. Preserve originals, inspect dimensions/file/batch sizes before transfer, send necessary optimized evidence, and avoid base64 echoes. Model input, network payload, and persisted history are separate costs; closing an executor does not prove deletion.
+- Recommend: conservative heavy-task concurrency when unset; optional numeric limits can remain conditional. Preserve originals, inspect dimensions/file/batch sizes before transfer, prefer full quality for modest batches, reduce large payloads as needed, and avoid base64 echoes. Model input, network payload, and persisted history are separate costs; closing an executor does not prove deletion.
 - Decision: ask for durable numeric or lifecycle preferences only when they affect this configuration. Do not force a permanent media questionnaire for an unrelated workflow. Detail/coordinate fidelity and actual tool limits govern media choices; a deferred number never authorizes unchecked original uploads.
 
 ## Proactive Interaction

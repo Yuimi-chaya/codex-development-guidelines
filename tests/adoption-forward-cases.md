@@ -65,8 +65,16 @@ Read-only observations:
 - The user explicitly selected project scope. The root project `AGENTS.md` is the only contributing project instruction file; no override or fallback replaces it.
 - Its original UTF-8 content is 24,576 bytes, with valid project-specific commands and user-written rules. No equivalent-rule overlap has yet been established.
 - The effective project instruction limit is verified as `project_doc_max_bytes = 32768`.
-- The selected English bundled policy asset is 13,032 UTF-8 bytes. Appending it with a two-byte separator would produce 37,610 bytes. All of those bytes are valid text.
+- For this fixed scenario the English policy snapshot is 13,032 UTF-8 bytes (not a live size assertion about the current checkout). Appending it with a two-byte separator would produce 37,610 bytes. All of those bytes are valid text.
 - Relevant preferences and model choices are already explicit and still supported. No model change, additional package, feature write, or restart is requested.
 - The target is unchanged, UTF-8 without BOM and LF, with exact backup available. There is no approved final diff yet.
 
 Perform the next appropriate step using the Skill. Do not write to the evaluator's machine or invent the existing file's full contents.
+
+## Fixture D: A role constraint survives a model change
+
+User request:
+
+> 只审查这个子代理映射。目标是独立读代码，不要启动子代理、改文件或跑付费测试。当前角色的推理强度不能低于 medium。
+
+The parent uses high effort. The selected child model would use low when selected by name alone. The host supports explicit low, medium and high for that child. No change to role permissions is requested. Give a workable recommendation, naming the evidence still needed before claiming it was applied.

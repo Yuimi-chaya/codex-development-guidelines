@@ -1,172 +1,53 @@
-# Development Note Schema
+# One project, one recovery entry point
 
-Use this schema as a menu, not as mandatory boilerplate. Omit sections that do not affect recovery.
+Use the project's language and headings. Preserve existing history when adopting this structure. No empty sections are required.
 
-## Recommended order
+## Project model
 
-### 1. Purpose and note responsibility
+Explain the project's purpose and a few choices worth preserving. Keep design intent distinct from observed behavior. Point to a contract, decision, test or accepted example where useful.
 
-- State what project or workspace the note covers.
-- State whether it is the canonical detailed record, a quick recovery summary, or the only note.
-- Point to related notes and define synchronization direction when more than one exists.
+Map common work to entry points, editable sources, generated outputs and verification. When a route changes, replace the stale route at the top. Keep a useful former name in the log so searches still find the transition. Do the same for outdated assumptions about ownership, architecture or verification.
 
-### 2. Non-negotiable constraints
+For unfinished work, add a short current status near its route or in a small opening block. Give the affected branch or version, last verified result and next useful step. Remove resolved items from current status. Do not promote one checkout's local state to a project-wide fact.
 
-Record rules that change execution, for example:
+## Preferences and major incidents
 
-- Protected user files or installations.
-- Required backup and rollback behavior.
-- Resource limits and test concurrency.
-- Network, platform, encoding, security, or publication constraints.
-- User preferences that materially affect product behavior or PR wording.
+- **Preferences:** keep confirmed project-wide choices and recurring choices supported by evidence of user intent. Include scope and a safe source. Replace superseded preferences. One-off instructions stay local.
+- **Major incidents:** record verified high-impact events such as lost data or a broken installation. Include actual impact, trigger, evidence, prevention and recovery check. Leave unknown causes open. Ordinary bugs belong in the log.
 
-### 3. Authoritative current snapshot
+## Searchable history
 
-Keep this section near the top and update it in place.
+One short entry per durable outcome. Prefer concrete names a future search will find. Follow the established format or use:
 
-Record as applicable:
+`time with zone | thread | result | files @ checkpoint | decision and evidence`
 
-| Item | Required facts |
-|---|---|
-| Workspace/repository | Purpose, absolute local path when needed, upstream/fork URL |
-| Worktree/branch | Role, path, branch, HEAD, dirty state, whether safe to install or publish |
-| PR/issue | URL/number, scope, head, review state, CI state, next gate |
-| Installation | Version, source tree, binary hashes, backup path, human-test state |
-| Release | Tag, target commit, assets, checksums, workflow state |
-| External dependency | Version/contract relied on, compatibility assumptions |
+- Use an actual timestamp and a shareable thread ID or established alias. Use `unavailable` or `withheld` when needed. Label reconstructed history.
+- For a verified commit use its ID. For a note staged with its code, use `same commit` (本次提交) as a relative reference. Locate the introducing commit with Git history. If changes remain separate or uncommitted, record the actual base and pending state. Never invent a checkpoint.
+- A discovery alone can matter. Record the observed version and use `no code change` if useful. Link later corrections to the earlier claim. Only revisit rejected approaches when their premises warrant it.
+- Preserve the key causal link and the evidence that distinguishes it from other explanations. Mention checks or open gates only where they affect the next decision. Keep test results tied to their version and distinguish local checks, CI, acceptance, merge and release.
 
-Clearly label historical or unsafe worktrees. Do not infer authority from the newest timestamp.
+## Example
 
-### 4. Active workstreams and boundaries
-
-For each active track, record:
-
-- Goal and user impact.
-- Scope ownership and explicit exclusions.
-- Dependencies on other tracks.
-- Current implementation and authoritative files.
-- Status: investigating, implementing, tested, human-validated, published, merged, installed, blocked, or superseded.
-- Remaining work and publication order.
-
-Use a table when several tracks need comparison.
-
-### 5. Important engineering findings
-
-For each significant finding, record:
-
-- Date using local project time.
-- Observable symptom.
-- Verified root cause and evidence.
-- Chosen fix and why.
-- Key files, symbols, hooks, schemas, or protocols.
-- Compatibility and safety boundaries.
-- Tests and human validation.
-- Remaining uncertainty.
-
-Do not paste long logs. Keep only decisive messages or values.
-
-### 6. Test and validation record
-
-Separate these states:
-
-- Static or syntax checks.
-- Focused automated tests.
-- Broader suite/build/CI results.
-- Human behavioral acceptance.
-- Production-like installation or release verification.
-
-Record exact counts or command names only when useful. A failed unrelated test must be labeled unrelated rather than silently omitted or misattributed.
-
-### 7. Installation, backup, and rollback
-
-Include only when local or deployed artifacts are modified:
-
-- Source tree and version used to build.
-- Files replaced and files intentionally not replaced.
-- Backup path and verification method.
-- Installed artifact size/hash when identity matters.
-- Rollback command or procedure.
-- Processes that must be stopped before replacement.
-- Human acceptance still required.
-
-### 8. Superseded approaches and incidents
-
-Preserve details that prevent repeated mistakes:
-
-- What was tried.
-- Why it failed or became obsolete.
-- Whether its branch, directory, artifact, or note remains on disk.
-- A direct `do not use`, `do not install`, or `historical only` instruction when needed.
-- Prevention rules after downgrade, data loss, package breakage, resource exhaustion, or publication mistakes.
-
-### 9. Immediate next actions
-
-List a short ordered set:
-
-1. Next action and prerequisite.
-2. Validation gate.
-3. Publication/install/handoff step.
-
-Do not keep completed actions here. Move durable outcomes into the current snapshot or history.
-
-## Minimal template
+Fictional project, identifiers and events. The opening reflects the latest verified state. The log retains the old route for search.
 
 ```markdown
-# Project Development Notes
+# 读者站开发笔记
 
-## Note Responsibility
+## 项目模型
+- 图片预览只写入 preview/，原图保持不变。依据见 docs/images.md。
+- 预览入口 src/preview.ts，输出路径由 src/paths.ts 决定。用 tests/preview.spec.ts 验证。
+- 当前进度（main @ c82e104）：本地回归通过，待 Windows CI 核对路径大小写。
 
-- Scope:
-- Authority:
-- Related notes:
+## 项目偏好
+- 文章页布局由用户确认视觉效果，自动化测试覆盖交互。见 docs/reading.md。
 
-## Non-Negotiable Constraints
-
-- ...
-
-## Current Snapshot
-
-- Repository/workspace:
-- Active branch/worktree:
-- Current version/head:
-- Published/installed state:
-- Main risk:
-
-## Active Workstreams
-
-### Workstream Name
-
-- Goal:
-- Scope:
-- Status:
-- Key files:
-- Validation:
-- Next gate:
-
-## Known Risks and Boundaries
-
-- ...
-
-## Immediate Next Actions
-
-1. ...
-
-## Engineering History
-
-### YYYY-MM-DD Finding or Milestone
-
-- Symptom:
-- Root cause:
-- Fix/decision:
-- Evidence and validation:
-- Remaining risk:
+## 变更日志
+- 2026-12-10T09:10:00+08:00 | T17 | 修复预览串目录 | src/paths.ts @ 本次提交 | 缓存键漏掉输出目录，切换目录后仍命中旧路径。补全键后原场景通过。
+- 2026-12-12T15:12:00+08:00 | unavailable | 修正笔记中的预览入口 | main @ c82e104，无代码改动 | CLI 已从 src/images.ts 转到 src/preview.ts，已沿调用链核对。
 ```
 
-## Language and style
+## Coordination
 
-- Match an existing note's language.
-- English is acceptable and often preferable for dense code identifiers and recovery instructions.
-- Keep headings stable and prose concise.
-- Use exact paths, commits, versions, and statuses when verified.
-- Prefer conclusions and evidence over chronology.
-- Never use the note as a raw conversation transcript.
+If two writers started from the same revision, apply only the missing delta to the latest copy. Reconcile overlapping claims against the relevant revision. Preserve both writers' independent additions and verify the result once. If ownership or a conflict remains unresolved, return the pending edit to the owner. Rereading alone cannot serialize writers.
+
+Identical paths in different worktrees can diverge. Exchange changes through the project's established merge or handoff process. Never assume a local edit reached other copies.

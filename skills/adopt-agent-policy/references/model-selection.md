@@ -1,12 +1,18 @@
 # Model Research and User-Selected Roles
 
-On an installation request, inspect the exposed inventory and check relevant public evidence before the consolidated recommendation. Also use for requested model/configuration advice or an intentional refresh, not a market survey in every coding thread. A consultation can remain read-only; the bundled policy assets suffice if a policy draft is also requested. Recommendation, selection, policy writing, benchmarking, and installation have distinct scopes.
+When setup requires model recommendations, inspect the exposed inventory and check relevant public evidence before the consolidated recommendation. Also use for requested model/configuration advice or an intentional refresh, not a market survey in every coding thread. A consultation can remain read-only; the bundled policy assets suffice if a policy draft is also requested. Recommendation, selection, policy writing, benchmarking, and installation have distinct scopes.
 
 ## Start with the exposed inventory
 
 Read the actual provider/harness inventory through permitted tools and relevant non-sensitive settings as described in [discovery.md](discovery.md). Record exact selectable IDs, provider, reasoning controls, per-agent overrides, visual input, tool access, and session-sharing constraints. A configured or cached name is not proof of current selectability. Do not scan credentials to discover hidden models. Public availability does not prove account or role access.
 
 If enumeration is unavailable, use explicitly supplied facts with provenance and label unverified controls. Do not invent a model, select a similar-looking name, or claim that an override occurred. Disclose any permitted harness-default fallback.
+
+## Check the effective model and effort separately
+
+[Codex subagent settings](https://learn.chatgpt.com/docs/agent-configuration/subagents#choosing-models-and-reasoning) distinguish inheriting both fields from explicitly selecting a child model without a configured effort. The latter can use the child's default. Check the actual host. For a required minimum, specify a supported effort or verify the effective value; if that is impossible, use only an approved fallback. A model picker proves selectability, not a completed run. Do not equate API settings, Work controls and local Codex settings.
+
+For an authorized comparison, keep the task, inputs, permissions, verification and supported effort fixed. When changing guidance, vary one instruction at a time. Record any uncontrolled differences; compare verified outcomes, tool rounds and elapsed time rather than model labels alone.
 
 ## Verify public information
 

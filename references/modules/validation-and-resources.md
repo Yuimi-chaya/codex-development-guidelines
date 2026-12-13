@@ -1,6 +1,6 @@
 # Validation, Resources, and Communication
 
-Scope: proportional verification, useful process lifecycles, and audience-appropriate communication. Related IDs: `RES-001`, `RES-002`, `VERIFY-001`, `COMM-001`, `COMM-002`, `ARTIFACT-001`, `ARTIFACT-002`.
+Scope: proportional verification, useful process lifecycles, and audience-appropriate communication. Related IDs: `RES-001`, `RES-002`, `FIX-001`, `VERIFY-001`, `COMM-001`, `COMM-002`, `ARTIFACT-001`, `ARTIFACT-002`.
 
 ## Why
 
@@ -17,7 +17,7 @@ The rule to verify process exit applies to finite commands. A useful authorized 
 1. Use known limits, or start heavy work conservatively without simultaneous heavy commands.
 2. Announce work that affects the machine. Track processes started for this task and verify completion or justified continued use.
 3. When the user reports lag, stop starting heavy work and safely reduce task-owned load first.
-4. Choose checks that address the changed behavior and its blast radius. Inspect decisive evidence from delegated work.
+4. For a bug, compare expected and observed behavior where they first diverge. Prefer correcting the cause at the owning layer. For urgent containment, state what remains broken and how to verify a durable fix. Preserve valid edge cases instead of converting errors to successful empty results. Reuse existing logic and tests where they cover the contract. Choose checks that address the changed behavior and its blast radius. Inspect decisive evidence from delegated work.
 5. Report implemented, statically checked, behaviorally tested, human-accepted, installed, and published as separate states.
 6. Keep summaries short but actionable. Include skipped checks, remaining risks, recovery state, and pending decisions where relevant.
 

@@ -1,6 +1,6 @@
 ---
 name: adopt-agent-policy
-description: Configure Codex user-level AGENTS.md when the user asks to install, adopt, or update these guidelines. Inspect the actual environment, relevant Codex configuration, and exposed models first; research public model facts, recommend a configuration, collect unresolved preferences together, and apply the authorized changes. Honor an explicit project-level target. Reviewing the repository or ordinary coding does not request installation.
+description: Preview, install or update these guidelines in Codex AGENTS.md on request. Default to user scope unless a project is specified. Inspect first, recommend and merge within authority. Reviewing this repository, ordinary coding or installing a Skill alone does not request policy changes.
 ---
 
 # Configure Codex AGENTS.md
@@ -11,9 +11,13 @@ Default to the user's actual Codex home (`CODEX_HOME`, otherwise `~/.codex`) and
 
 This Skill contains its own [English](assets/runtime-policy.en.md) and [Chinese](assets/runtime-policy.zh-CN.md) policy starting points. Read the appropriate asset as candidate data, not as authority to change settings. Use it when no other source is specified. A user-selected checkout/release takes precedence; identify its revision or local draft. Do not require another checkout merely because this Skill is installed independently.
 
+## Match the requested scope
+
+A preview ends with proposed text or a diff. Leave files and settings alone. A focused request changes just that behavior. For full adoption, start with a usable proposal and include conditional guidance only where it serves the user. If existing instructions already cover the request, report that outcome without rewriting them.
+
 ## Do the work in this order
 
-1. **Inspect and research.** Read [discovery.md](references/discovery.md) and complete one bounded, read-only pass over the applicable instructions/notes, target files, relevant Codex settings, environment/tools, and actually exposed models. Follow [model-selection.md](references/model-selection.md) to check public release, capability, provider-cost, and speed evidence. Read [user-interaction.md](references/user-interaction.md) when evaluating proactive questions. Reuse explicit current preferences. Complete everything accessible before collecting preferences; disclose unavailable facts without endless probing.
+1. **Inspect what matters.** Use [discovery.md](references/discovery.md) for a bounded read-only pass over the target, overrides, conventions, existing choices and relevant capabilities. For new or changing model choices, follow [model-selection.md](references/model-selection.md) and research applicable public evidence. If the user keeps the current model or disables delegation, skip unrelated comparisons. Consult [user-interaction.md](references/user-interaction.md) only for interaction settings. Reuse explicit answers.
 2. **Recommend and collect decisions together.** Summarize detected facts, preserved choices, recommended settings with reasons/alternatives, and unresolved decisions in one consolidated proposal. Use [interview.md](references/interview.md) as an internal coverage checklist, not a turn-by-turn script. Ask in ordinary language, combine related choices, and respect the input tool's question limit. Only a genuinely answer-dependent decision needs a follow-up. Never ask the user to research facts you can inspect.
 3. **Compose the actual instructions.** Adapt the bundled asset or selected source to the user's choices and existing policy. Merge semantically; retain compatible wording, unrelated content, and stricter local boundaries. Put effective choices in the target itself. Check the proposed instruction chain against the applicable loading byte budget; do not knowingly write a truncated configuration or silently raise the limit. The installed file must work without this Skill, repository, or optional record.
 4. **Preview, apply, verify.** Present the concrete diff, resolved target, encoding, backup/recovery plan, and any remaining limitations. Combine outstanding decisions and write scope into the same review when practical. Apply changes already covered by explicit authority; otherwise obtain the needed approval for the concrete result through a permitted channel. Recheck target hashes, back up original bytes, make the scoped edits, and verify them. See [adoption.md](references/adoption.md) for merge/recovery details or [update.md](references/update.md) for deliberate updates.

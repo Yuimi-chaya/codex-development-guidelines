@@ -27,12 +27,12 @@ The controls may belong to different layers. Agent instructions can require insp
 ## How
 
 1. Inspect dimensions or duration, individual bytes, and total bytes before transfer.
-2. Narrow the time range and select representative frames locally using existing allowed tools.
-3. Create small review copies, focused crops, or short clips. Preserve timestamps and a source-to-review mapping. For UI coordinates, retain crop offset and scaling and follow the tool's actual coordinate contract; a review thumbnail is not automatically a valid action coordinate space.
+2. For modest batches within applicable limits, use original quality. For large videos narrow the time range and select representative frames locally using existing allowed tools.
+3. For oversized batches, split first or create review copies, focused crops, or short clips. Preserve timestamps and a source-to-review mapping. For UI coordinates, retain crop offset and scaling and follow the tool's actual coordinate contract; a review thumbnail is not automatically a valid action coordinate space.
 4. Check that text, transparency, colors, or pixel details required by the task survive. Use lossless crops for detail, not automatic lossy conversion.
-5. Apply verified tool and user limits with headroom. If unknown, start with one small representative item and disclose uncertainty.
+5. Apply verified tool and user limits with headroom. For a large batch with unknown limits, try a representative sample first.
 6. On an oversized-payload error, inspect and reduce the payload before retrying. Do not resend the unchanged batch or discard originals.
-7. Return paths, timestamps, and conclusions to the primary Agent; verify recipient access and transfer necessary optimized evidence if paths are not shared. Do not claim visual verification based only on an inaccessible path or an executor's summary.
+7. Return paths, timestamps, and conclusions to the primary Agent; verify recipient access and transfer the necessary evidence at sufficient quality if paths are not shared. Do not claim visual verification based only on an inaccessible path or an executor's summary.
 
 ## Configuration
 

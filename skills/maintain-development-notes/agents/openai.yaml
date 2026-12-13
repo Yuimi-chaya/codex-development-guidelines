@@ -1,7 +1,7 @@
 interface:
   display_name: "Maintain Development Notes"
-  short_description: "Read project memory before maintaining durable notes"
-  default_prompt: "Use $maintain-development-notes to recover relevant project memory at the adopted cadence and update durable notes when verified state changes."
+  short_description: "Recover and update one project record across threads"
+  default_prompt: "Use $maintain-development-notes to recover shared project context and correct outdated project facts and record durable decisions within scope."
 
 policy:
   allow_implicit_invocation: true

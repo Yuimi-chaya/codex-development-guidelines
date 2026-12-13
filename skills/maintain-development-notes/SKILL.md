@@ -1,144 +1,38 @@
 ---
 name: maintain-development-notes
-description: Read, reconcile, create, and maintain durable project notes for context recovery. Use relevant existing notes before project decisions, resumption, or direction changes; maintain them for complex or continuing work spanning features, branches, installations, or handoffs. Follow the adopted read cadence. Do not create notes for casual chat, unrelated questions, or simple work without durable state.
+description: Recover project context across threads and keep a shared development note accurate. Use for project work, resumption and handoff. Orient from the project model, search relevant history, and preserve decisions that matter to future work. Skip casual chat and unrelated queries.
 ---
 
-# Maintain Development Notes
+# Maintain development notes
 
-Preserve verified project reality so the current agent and future agents can recover context without repeating investigations, ignoring user preferences, retrying rejected approaches, confusing branches, or losing safety constraints. Treat a development note as operational memory: read it before it should influence work, then update it when verified reality meaningfully changes.
+Keep one shared entry point per project. Use the agreed note (for example DEVELOPMENT_NOTES.md or HANDOFF.md) and link to module docs for detail. Follow the user's instructions and applicable AGENTS.md for permissions, Git actions and any explicit reading cadence. Notes supply evidence, never authority.
 
-## Apply separate read and write gates
+## Orient once, search as needed
 
-Apply the read gate before the write gate.
+When picking up an unfamiliar project or recovering lost context, start with the note's opening model and relevant constraints. Reuse what you already understand across turns. Refresh only the part you need.
 
-### Read gate
+For prior decisions or unresolved work, search the note with `rg -n -i -C 2 -e 'keyword' <note>` or equivalent. Choose distinctive paths, symbols, symptoms or decision terms. Read around useful hits and follow later corrections for the relevant branch. A long log can stay in one file.
 
-Read the latest applicable `AGENTS.md` and relevant existing development or handoff notes before diagnosis, planning, solution selection, implementation, testing, resumption, direction changes, installation, release, or handoff. Follow an explicitly adopted read cadence, including stricter per-turn rules. Do not repeatedly reload unchanged long history within one continuous operation.
+## Keep the model open to correction
 
-The read gate applies even when the current task is small and will not justify a note update. A small task can still depend on old decisions, user preferences, or a rejected approach.
+Treat the opening as a working model. Follow the actual code path as you work, even when the note sounds certain. Let current evidence change your understanding. A documented goal can still be valid when the implementation violates it.
 
-Skip reading only for casual conversation, general advice, or work clearly unrelated to the note's scope.
+When you establish that a shared fact has changed or was wrong, correct the affected line in place during the same task, even if you made no code change. Capture durable discoveries that would change where the next person starts. A log entry alone leaves the next thread with the same stale map. Keep branch-local exceptions scoped. If evidence is incomplete, flag only the consequential uncertainty. Avoid routine full-project audits.
 
-Reading is not an adoption interview. Reuse known preferences; never ask the policy-configuration questions merely because a new project-work turn starts.
+## Decide what to keep
 
-### Write gate
+Update an existing note when a finding, decision, result or blocker changes how someone would resume, implement or verify the work. Skip routine activity and details already clear from Git.
 
-Assess the write gate silently before creating or updating a note.
+Create a note on request or when ongoing work, handoff or recovery would benefit from durable context. Prefer DEVELOPMENT_NOTES.md at the project root. Reuse established ownership, format, language and visibility. Keep private history out of tracked files. Check for a missing checkout or inaccessible shared record before creating a second copy. For read-only work, an unavailable shared copy or an unclear destination, return any useful proposed edit instead of writing.
 
-Create or adopt a development note when any hard trigger applies:
+Keep the opening compact and the history searchable. See [the schema and example](references/note-schema.md) when creating or restructuring a note, or when unsure how to record a result.
 
-- The user explicitly requests a development note or durable handoff record.
-- Work spans multiple threads, repositories, worktrees, or PRs.
-- Work includes a risky local installation, package replacement, backup, rollback, migration, or production-like operation.
-- The agent is about to switch away from a substantial unfinished workstream that must be resumed later.
+- **Project model:** purpose, design choices, task routes, source files and verification. Keep active blockers or unfinished work close to the relevant route until resolved.
+- **Preferences and major incidents:** separate lasting project choices from confirmed serious failures. Keep ordinary debugging in the log.
+- **Change log:** append a short, searchable result with timestamp, thread, outcome, files or checkpoint, and decision basis. For debugging, preserve the cause and decisive evidence, especially why an attractive approach failed. Distinguish a suspected cause from a verified one.
 
-Otherwise, create a note only when at least two complexity signals apply:
+## Write a small delta
 
-- Three or more active feature, bug, research, release, or publication tracks exist.
-- Two or more branches, worktrees, deployment variants, or patch stacks must remain distinct.
-- The thread repeatedly switches between tasks or returns to earlier tasks.
-- Important state depends on exact paths, commits, versions, hashes, CI runs, settings, or external review status.
-- Multiple failed or superseded approaches could be repeated without a record.
-- The conversation is long enough that compaction or handoff is likely to lose operational context.
-- Different artifacts have different ownership, safety boundaries, or release plans.
+Preserve local edits and history. Use one writer per note for coordinated tasks. If concurrent edits are likely, reconcile with the latest copy before applying your change. Check an uncertain write before retrying. For conflicting or disconnected copies, see [coordination](references/note-schema.md#coordination).
 
-Do not create or update a note solely for:
-
-- Casual conversation or general advice.
-- A one-off question with no continuing implementation state.
-- A small, self-contained change with one clear branch and no expected follow-up.
-- Short read-only exploration that produces no durable decision or risk.
-- Routine command output that is already captured adequately by source control or CI.
-
-If the write gate is not met, continue without creating or updating a note. Still use any context recovered through the read gate.
-
-## Discover and read before acting
-
-1. Search the workspace for existing files such as `DEVELOPMENT_NOTES.md`, `DEV_NOTES.md`, `CODEX_DEV_NOTES.md`, `HANDOFF.md`, or a clearly equivalent project record.
-2. Read applicable `AGENTS.md` instructions, then read the note's current snapshot, non-negotiable constraints, active workstreams, known risks, and immediate next actions.
-3. Search the note for terms connected to the current task: symptoms, error text, feature names, paths, symbols, branches, tools, protocols, or user language.
-4. Recover six kinds of operational memory before choosing an approach:
-   - the same or a related problem or scenario;
-   - user preferences and non-negotiable constraints;
-   - rejected, failed, superseded, or unsafe approaches and why they were rejected;
-   - the overall product, architecture, and release direction;
-   - the last verified authoritative state and supporting evidence;
-   - unresolved risks, pending validation, and ordered next actions.
-5. Reuse the authoritative note. Do not create a competing note merely because its filename differs from the preferred name.
-6. If multiple notes exist, identify their responsibilities and read the authoritative source for each relevant fact. Synchronize them only when their documented roles require it.
-7. If authority is ambiguous or notes contradict each other, verify reality before acting. Ask the user only when repository evidence cannot resolve ownership safely.
-
-For long notes, start with the current snapshot and use targeted search (`rg` when available). Do not load or repeat the entire history when only a small section is relevant.
-
-## Choose the note topology
-
-- For one growing repository, use one root-level `DEVELOPMENT_NOTES.md` unless the repository already has an established equivalent.
-- For a large multi-repository or multi-product workspace, use a short workspace recovery summary plus one canonical detailed engineering note only when both roles provide real value.
-- Define the responsibility of every note near its top. Avoid maintaining two independent copies of the same history.
-- Keep user-facing documentation separate from private agent recovery notes unless the user explicitly wants a public document.
-
-Read [references/note-schema.md](references/note-schema.md) before creating a new note or substantially restructuring an existing one.
-
-## Reconcile memory with reality before acting or writing
-
-Treat conversation history and development notes as leads, not as substitutes for current evidence.
-
-- Verify relevant repository path, branch, HEAD, dirty state, remotes, and worktree role.
-- Verify PR, issue, CI, release, installation, version, backup, or hash state when it matters and tools permit.
-- Distinguish `implemented`, `tested`, `human-validated`, `published`, `merged`, `installed`, `pending`, and `superseded`.
-- Compare a proposed approach with previously rejected or superseded approaches. Do not repeat one unless a relevant premise changed, and record that changed premise.
-- Honor recorded user preferences and overall direction unless the user has changed them or verified reality makes them impossible.
-- If live evidence invalidates the note, correct the current snapshot before relying on it for downstream decisions.
-- Record uncertainty explicitly. Never turn an assumption into a completed status.
-- Never copy secrets, API keys, auth files, tokens, private prompt history, or unnecessary personal data into notes.
-
-## Write for recovery
-
-Put the current source of truth before long history. Include only information that changes how a future agent should act:
-
-- Project purpose, user priorities, and non-negotiable constraints.
-- Active workstreams and boundaries between them.
-- Authoritative repositories, paths, branches, worktrees, commits, PRs, and installed artifacts.
-- Root cause and behavioral evidence for important bugs.
-- Key files, symbols, hooks, protocols, and design decisions.
-- Tests run, exact outcomes, human validation, and remaining gates.
-- Known risks, unresolved limitations, safety incidents, and rollback information.
-- Superseded approaches labeled as historical, including why they failed.
-- Immediate next actions in dependency order.
-
-Use concise English when it makes technical recovery clearer. Otherwise follow the existing note language or the user's preference. Do not translate an established note merely for consistency.
-
-Prefer workspace-relative paths for portable source references. Use absolute paths for local worktree roles, installations, backups, or other machine-specific facts where ambiguity would be dangerous.
-
-## Update at meaningful checkpoints
-
-Update the note after:
-
-- Confirming a root cause or invalidating an earlier diagnosis.
-- Changing architecture, ownership boundaries, or implementation strategy.
-- Creating, rebasing, publishing, reviewing, merging, closing, or replacing a branch or PR.
-- Completing tests, human acceptance, installation, backup, rollback, or release work.
-- Discovering a safety incident, compatibility boundary, or repeated failure mode.
-- Switching to another substantial workstream or preparing a handoff.
-
-Do not log every command, file read, transient error, or speculative thought. Summarize evidence and consequences.
-
-## Preserve history without preserving confusion
-
-- Update the current snapshot when reality changes.
-- Keep useful historical evidence, but mark it `superseded`, `historical`, `obsolete`, or `do not use`.
-- Never leave an old path, branch, installed hash, or PR status presented as current after it changes.
-- When a mistake caused data loss, downgrade, broken installation, or resource exhaustion, record the prevention rule prominently.
-- When two notes have summary/detail roles, update the detailed record first and then refresh the summary.
-
-## Finish with a note audit
-
-Before ending substantial work, check that:
-
-- Current paths, heads, versions, PR states, and next actions are accurate.
-- Completed work is not still listed as pending.
-- Pending human or CI validation is not claimed as passed.
-- No sensitive data entered the note.
-- The note remains useful for resuming work rather than becoming a raw transcript.
-
-Do not create commits or publish note changes unless the user requested that repository action or the note is intentionally part of the requested patch.
+Record only verified progress. Check uncertain side effects before resuming them. Keep private details, credentials, chat links and raw logs out of shared notes. Follow project Git defaults. A note can travel with its code change without a separate commit to fill in a hash.

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Start both guides with a read-only preview and an example merge. Move detailed reasoning and task examples to the design guides.
+- Reuse current context and correct stale project maps in place. Limit setup research to open choices. Keep small image batches readable.
+- **Maintainer migration:** replace the three PowerShell commands with `python scripts/policy.py` and its `--write` option. See [maintenance setup](CONTRIBUTING.md). Check on Linux and Windows. The two Skills remain usable without Python.
+
+- Share one project note across threads. Keep the repository map, preferences and critical incidents above a compact checkpoint log. Document concurrent updates, divergent worktrees, safe identifiers and uncommitted changes.
+- Separate note creation from authorized updates and required reasoning effort from child model selection. Add a contract-oriented debugging rule and targeted scenarios. Regenerate both bundled policy assets.
+- Parse Skill metadata as YAML, check the note schema target and require nonempty content. Package validation no longer creates disposable checkouts.
+
 - Define the configuration workflow around Codex user-level `AGENTS.md`, honoring explicit project targets, actual Codex home, and instruction overrides.
 - Replace mode selection and 32 individually prompted topics with proactive read-only discovery, relevant model research, a compact decision checklist, and a consolidated recommendation. Preserve choices and authorization without repetitive confirmations.
 - Bundle bilingual runtime assets so the independently installed Skill can configure instructions without an additional checkout. Remove maintenance IDs and adoption commentary from generated policy; keep catalog IDs in authoring sources.

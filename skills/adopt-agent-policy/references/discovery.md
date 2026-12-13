@@ -35,7 +35,7 @@ Use shell-appropriate, read-only commands. For example, PowerShell can inspect `
 
 ## Research before asking the user to choose
 
-For the exposed public model identities, follow [model-selection.md](model-selection.md). Check official release/model/capability documentation and the actual provider's public pricing where available. Cover relevant candidates, grouping aliases with a verified common identity; avoid an exhaustive market survey. Prepare a short role-based recommendation with sources/check date and explicit missing release, price, or speed data.
+When a model recommendation is needed, check relevant exposed public identities. Follow [model-selection.md](model-selection.md). Check official release/model/capability documentation and the actual provider's public pricing where available. Cover relevant candidates, grouping aliases with a verified common identity; avoid an exhaustive market survey. Prepare a short role-based recommendation with sources/check date and explicit missing release, price, or speed data.
 
 If a role mapping is already explicit and valid, retain it; check facts that could invalidate it without turning research into a replacement vote. If the user requests a specific model, preserve that exact choice in the research. Do not substitute a newer model or use a public listing as proof of account access.
 

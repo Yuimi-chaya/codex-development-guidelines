@@ -1,6 +1,6 @@
 # Codex Instruction Configuration
 
-Use this workflow after a request to install/configure the guidelines. Default to the actual Codex-home `AGENTS.md`, honoring an explicit project/file target. Ordinary threads use existing instructions; repository development and read-only review do not start installation. Deliberate updates use [update.md](update.md).
+For a preview, stop at the proposed diff. A focused edit need only cover the requested behavior. Use this workflow after a request to install/configure the guidelines. Default to the actual Codex-home `AGENTS.md`, honoring an explicit project/file target. Ordinary threads use existing instructions; repository development and read-only review do not start installation. Deliberate updates use [update.md](update.md).
 
 Use the bundled [English](../assets/runtime-policy.en.md) or [Chinese](../assets/runtime-policy.zh-CN.md) asset unless the user specifies another source. These are candidate text, not active instructions or write authority. Identify a selected checkout/release or local draft when applicable; do not require an extra checkout or ask the user to select rule entries.
 
@@ -9,7 +9,7 @@ Use the bundled [English](../assets/runtime-policy.en.md) or [Chinese](../assets
 1. Read the user's already-applicable instructions and relevant recovery notes before evaluating the reference.
 2. Confirm the active Shell, working directory, task scope, and Git state when the adoption work is inside a repository.
 3. Detect objective environment and capability facts without asking the user to confirm verifiable facts.
-4. Complete accessible environment/configuration/model discovery and public-source checks before collecting preferences; follow [discovery.md](discovery.md).
+4. Complete relevant discovery and check public evidence for new recommendations before collecting preferences; follow [discovery.md](discovery.md).
 5. Reuse explicit answers. Present recommendations and unresolved preferences together using [interview.md](interview.md) as an internal checklist; no mandatory depth/module selection or one-ID-per-turn loop.
 6. Show the concrete diff, target, encoding, backup, recovery, and operation scope. Use existing explicit authority where applicable; otherwise request the missing approval for this result. Distinguish optional configuration writes, extra installations, records, restarts, and publication, but allow a single response to authorize named operations. Silence, timeouts, or a suggested default are not consent.
 
@@ -22,7 +22,7 @@ Use the bundled [English](../assets/runtime-policy.en.md) or [Chinese](../assets
 5. In Git, identify branch, HEAD, dirty state, unrelated changes, and the latest valid recovery point.
 6. If encoding cannot be identified reliably, stop before proposing a write.
 
-Distinguish terminal host from active shell/version. Inspect relevant encoding behavior, installed tools, Git availability, and repository state using non-sensitive observations. If Git is absent, do not run Git commands or initialize a repository automatically. Propose useful improvements without making them adoption prerequisites: explain source/version when applicable, benefits, compatibility costs, scope, risk, recovery, and the alternative of retaining the current environment. PowerShell 7 may be worth recommending on Windows for UTF-8 consistency after checking current documentation, but it does not guarantee all external-tool or legacy encoding issues disappear. Git may improve change inspection and recovery; declining it means choosing suitable exact backups, not refusing ordinary work.
+Distinguish terminal host from active shell/version. Inspect relevant encoding behavior, installed tools, Git availability, and repository state using non-sensitive observations. If Git is absent, skip Git commands. Respect any standing project initialization policy. Configuring instructions alone does not request a new repository. Propose useful improvements without making them adoption prerequisites: explain source/version when applicable, benefits, compatibility costs, scope, risk, recovery, and the alternative of retaining the current environment. PowerShell 7 may be worth recommending on Windows for UTF-8 consistency after checking current documentation, but it does not guarantee all external-tool or legacy encoding issues disappear. Git may improve change inspection and recovery; declining it means choosing suitable exact backups, not refusing ordinary work.
 
 ## Phase 2: Research and recommend
 
@@ -32,7 +32,7 @@ When selecting or refreshing model roles, use [model-selection.md](model-selecti
 
 For interactive workflows, discuss method, execution capability, context isolation, and resource preferences separately. The strongest interactive model may run as an executor; do not tie advanced capability to the primary context. Resolve direct-use authority even if subagents are disabled. Keep step/time/cost budgets distinct from media transfer and retention controls, and mark unsupported controls rather than promising them.
 
-Evaluate proactive interaction using [user-interaction.md](user-interaction.md). Explain supported channels, benefit, and interruption cost; recommend enabling necessary questions, retaining existing behavior, or deferring. An actual feature change names `config.toml` and its exact key as a distinct optional operation. A recommendation does not authorize the write or restart. Preserve necessary clarification and approval boundaries even if optional interaction is declined.
+When interaction settings are relevant, evaluate proactive interaction using [user-interaction.md](user-interaction.md). Explain supported channels, benefit, and interruption cost; recommend enabling necessary questions, retaining existing behavior, or deferring. An actual feature change names `config.toml` and its exact key as a distinct optional operation. A recommendation does not authorize the write or restart. Preserve necessary clarification and approval boundaries even if optional interaction is declined.
 
 ## Phase 3: Collect unresolved choices together
 
