@@ -19,7 +19,9 @@ For unfinished work, add a short current status near its route or in a small ope
 
 One short entry per durable outcome. Prefer concrete names a future search will find. Follow the established format or use:
 
-`time with zone | thread | result | files @ checkpoint | decision and evidence`
+`time with zone | thread | result | files @ checkpoint | context, rationale and evidence`
+
+Keep the context brief. For example, “Rewriting main automatically closed four reviewed PRs. We resubmitted them as three because two patches changed the same version field and combining them avoided a merge conflict.”
 
 - Use an actual timestamp and a shareable thread ID or established alias. Use `unavailable` or `withheld` when needed. Label reconstructed history.
 - For a verified commit use its ID. For a note staged with its code, use `same commit` (本次提交) as a relative reference. Locate the introducing commit with Git history. If changes remain separate or uncommitted, record the actual base and pending state. Never invent a checkpoint.

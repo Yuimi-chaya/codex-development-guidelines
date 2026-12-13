@@ -1,7 +1,7 @@
 interface:
-  display_name: "Maintain Development Notes"
-  short_description: "Recover and update one project record across threads"
-  default_prompt: "Use $maintain-development-notes to recover shared project context and correct outdated project facts and record durable decisions within scope."
+  display_name: "维护开发笔记"
+  short_description: "从项目模型接手，按需检索历史，用实际证据修正旧认知并保留关键决策"
+  default_prompt: "用 $maintain-development-notes 接续项目。复用已有上下文，按需检索历史，发现项目模型过时就修正相关内容，简记值得交接的结果。"
 
 policy:
   allow_implicit_invocation: true

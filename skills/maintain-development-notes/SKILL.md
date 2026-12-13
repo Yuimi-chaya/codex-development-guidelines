@@ -23,13 +23,13 @@ When you establish that a shared fact has changed or was wrong, correct the affe
 
 Update an existing note when a finding, decision, result or blocker changes how someone would resume, implement or verify the work. Skip routine activity and details already clear from Git.
 
-Create a note on request or when ongoing work, handoff or recovery would benefit from durable context. Prefer DEVELOPMENT_NOTES.md at the project root. Reuse established ownership, format, language and visibility. Keep private history out of tracked files. Check for a missing checkout or inaccessible shared record before creating a second copy. For read-only work, an unavailable shared copy or an unclear destination, return any useful proposed edit instead of writing.
+Create a note on request or when ongoing work, handoff or recovery would benefit from durable context. Prefer DEVELOPMENT_NOTES.md at the project root. Reuse established ownership, format, language and visibility. For read-only work, an unavailable shared copy or an unclear destination, return any useful proposed edit instead of writing.
 
 Keep the opening compact and the history searchable. See [the schema and example](references/note-schema.md) when creating or restructuring a note, or when unsure how to record a result.
 
 - **Project model:** purpose, design choices, task routes, source files and verification. Keep active blockers or unfinished work close to the relevant route until resolved.
 - **Preferences and major incidents:** separate lasting project choices from confirmed serious failures. Keep ordinary debugging in the log.
-- **Change log:** append a short, searchable result with timestamp, thread, outcome, files or checkpoint, and decision basis. For debugging, preserve the cause and decisive evidence, especially why an attractive approach failed. Distinguish a suspected cause from a verified one.
+- **Change log:** append a short, searchable entry with timestamp, thread, outcome and files or checkpoint. In a sentence or two, explain what prompted the work and why this approach was chosen so a new thread can follow the decision without the chat. When plans change, connect the earlier outcome to the new one. For debugging, preserve the cause and decisive evidence, especially why an attractive approach failed. Distinguish a suspected cause from a verified one.
 
 ## Write a small delta
 
