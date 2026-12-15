@@ -1,0 +1,6 @@
+name = "harness-rules"
+version = "1.0.0"
+defaultTargets = ["Harness"]
+
+[[lean_lib]]
+name = "Harness"

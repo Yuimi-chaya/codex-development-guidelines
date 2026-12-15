@@ -1,0 +1,136 @@
+Clean project verification, Linux x86-64, 2026-12-15 UTC
+Toolchain archive: lean-4.36.0-linux.tar.zst, downloaded from the official GitHub release.
+Observed archive SHA-256: 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+Python 3.12.16
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
++ lake clean
++ lake build
+✔ [2/20] Built Harness.Observation (587ms)
+✔ [4/20] Built Harness.Finite (557ms)
+✔ [6/20] Built Harness.Space (673ms)
+✔ [8/20] Built Harness.Safety (672ms)
+✔ [10/20] Built Harness.Trace (599ms)
+✔ [12/20] Built Harness.Conflict (726ms)
+✔ [14/20] Built Harness.Example (471ms)
+✔ [16/20] Built Harness.Synthesis (420ms)
+✔ [18/20] Built Harness (321ms)
+Build completed successfully (20 jobs).
++ lake env lean -DwarningAsError=true Harness/Conflict.lean
++ lake env lean -DwarningAsError=true Harness/Example.lean
++ lake env lean -DwarningAsError=true Harness/Finite.lean
++ lake env lean -DwarningAsError=true Harness/Observation.lean
++ lake env lean -DwarningAsError=true Harness/Safety.lean
++ lake env lean -DwarningAsError=true Harness/Space.lean
++ lake env lean -DwarningAsError=true Harness/Synthesis.lean
++ lake env lean -DwarningAsError=true Harness/Trace.lean
++ lake env lean -DwarningAsError=true Audit.lean
+'Harness.Conflict.inconsistent_iff_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.inconsistent_of_more' does not depend on any axioms
+'Harness.Conflict.redundant_iff_entails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.redundant_iff_no_exclusive_veto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.redundant_of_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.minimalCore_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.proper_subfamily_feasible' does not depend on any axioms
+'Harness.Conflict.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.exists_minimal_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.two_conflict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.infinite_no_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.singles_not_joint' does not depend on any axioms
+'Harness.Conflict.separated' does not depend on any axioms
+'Harness.Conflict.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Conflict.vetoSelf_core' does not depend on any axioms
+'Harness.Conflict.pairwise_not_joint' does not depend on any axioms
+'Harness.Conflict.duplicate_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Example.inventory_complete' depends on axioms: [propext]
+'Harness.Example.gated_safe' depends on axioms: [propext, Quot.sound]
+'Harness.Example.prose_strict_and_nonempty' does not depend on any axioms
+'Harness.Example.publish_never_admitted' does not depend on any axioms
+'Harness.Example.wrong_scope_exposes_focused' depends on axioms: [propext]
+'Harness.Finite.allowsB_iff' depends on axioms: [propext, Quot.sound]
+'Harness.Finite.mem_violations_iff' depends on axioms: [propext, Quot.sound]
+'Harness.Finite.violations_empty_iff' depends on axioms: [propext, Quot.sound]
+'Harness.Finite.incomplete_enumeration_counterexample' does not depend on any axioms
+'Harness.Observation.conservative_covers' does not depend on any axioms
+'Harness.Observation.conservative_least' does not depend on any axioms
+'Harness.Observation.perfect_iff_constant' does not depend on any axioms
+'Harness.Observation.indistinguishable_forces_activation' does not depend on any axioms
+'Harness.Observation.hidden_need_no_perfect' does not depend on any axioms
+'Harness.Safety.safe_iff_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.safe_iff_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.complete_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.unique_blocker_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.resilient_iff_double_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.gate_safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.hazard_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.extra_cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.residual_gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.local_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Safety.Write.risk_exact' does not depend on any axioms
+'Harness.Safety.Write.baseline' does not depend on any axioms
+'Harness.Safety.Write.safe_strict_gain' does not depend on any axioms
+'Harness.Safety.Write.missed' does not depend on any axioms
+'Harness.Safety.Write.spurious' does not depend on any axioms
+'Harness.Safety.Overlap.idle_survives' does not depend on any axioms
+'Harness.Safety.Overlap.blocks_leak' does not depend on any axioms
+'Harness.Safety.Overlap.both_resilient' does not depend on any axioms
+'Harness.Safety.Overlap.single_safe' does not depend on any axioms
+'Harness.Safety.Overlap.draft_allowed' does not depend on any axioms
+'Harness.Safety.Overlap.single_relaxation' does not depend on any axioms
+'Harness.Safety.Overlap.joint_failure' does not depend on any axioms
+'Harness.Safety.Overlap.no_greatest' does not depend on any axioms
+'Harness.Space.strict_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.cut_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.cut_same_iff' depends on axioms: [propext, Quot.sound]
+'Harness.Space.cut_empty_iff' does not depend on any axioms
+'Harness.Space.first_zero' depends on axioms: [propext, Quot.sound]
+'Harness.Space.first_succ' depends on axioms: [propext, Quot.sound]
+'Harness.Space.first_antitone' does not depend on any axioms
+'Harness.Space.first_step' does not depend on any axioms
+'Harness.Space.first_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.first_same_iff' depends on axioms: [propext, Quot.sound]
+'Harness.Space.first_empty_step_iff' depends on axioms: [propext, Quot.sound]
+'Harness.Space.first_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.finite_prefixes_not_enough' does not depend on any axioms
+'Harness.Space.gate_on' depends on axioms: [propext, Quot.sound]
+'Harness.Space.gate_off' depends on axioms: [propext, Quot.sound]
+'Harness.Space.cut_sub_gate' does not depend on any axioms
+'Harness.Space.gate_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.feasible_antitone' does not depend on any axioms
+'Harness.Space.hard_sub_feasible' does not depend on any axioms
+'Harness.Space.gain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.feasible_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.hard_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.graph_sub' does not depend on any axioms
+'Harness.Space.graph_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.fixed_rules_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Space.projection_can_hide_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Synthesis.single_strict_safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Synthesis.observable_max_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harness.Synthesis.safety_space_agree' does not depend on any axioms
+'Harness.Trace.run_mono' does not depend on any axioms
+'Harness.Trace.invariant_on_run' does not depend on any axioms
+'Harness.Trace.invariant_all_runs_iff_one_step' does not depend on any axioms
+'Harness.Trace.current_gate_preserves' does not depend on any axioms
+'Harness.Trace.current_gate_safe_trace' does not depend on any axioms
+'Harness.Trace.stale_gate_counterexample' does not depend on any axioms
+Audited 89 theorems; 42 axiom-free.
+Dependency counts: {'Classical.choice': 34, 'Quot.sound': 45, 'propext': 47}
+Source SHA-256:
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a lean-toolchain
+cb3e228d0a16180da2e6f6d7f1feb4576dc66ef55fc256e83959ed369817dd3d lakefile.toml
+ad3fbba4a79eb20a56b6d405d5db2f3e3068528012c7aa8f8ae97e40aa8502bd lake-manifest.json
+dfc04331d5b854f6457222e643acbca4950b2d7a23d2e38a1d6e92e77ec9874e Harness.lean
+080df57997079dd33b674a75187fe9123d09b020a66e67ff65b392b5e5db8997 Harness/Conflict.lean
+61d56201abdbb12408c40c10bd33a76a22e610b251fb9269424965a0b7ec7f5d Harness/Example.lean
+3accbefa2074de569965f8845647ea497ba21b988fc94d5313f955174b50a167 Harness/Finite.lean
+b347d82e82bcd754f342f2bfdedf67accb7fd60310a9cf1ed20d35b61226c5e5 Harness/Observation.lean
+d861917d3ed80e2d23abee236afadce133df83f3f3dd63e43e8d4404519d1731 Harness/Safety.lean
+513523f501bae9d06aedaff55bc06d6384129fe6bb855e6198818cea673a2b35 Harness/Space.lean
+a32ff67833b997fb52911b31fa09bda643fd7a862ab5bdf05b22d2460c50f909 Harness/Synthesis.lean
+8f971ae248bad4a361bf6562b2d0cb4a0da37df35d1c2bc34295718de2b57ac0 Harness/Trace.lean
+c7e4bba6fe567e0b67eb4ff1033bce5c6391674466d57993b47d78255c4e6767 Audit.lean
+Verification elapsed: 5.311 s wall.
+Verification exit: 0
